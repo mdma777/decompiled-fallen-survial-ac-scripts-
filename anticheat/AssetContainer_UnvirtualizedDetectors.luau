@@ -1,0 +1,1235 @@
+-- Extracted LPH_NO_VIRTUALIZE helper/detector functions from ReplicatedStorage.Modules.AssetContainer
+-- Line numbers match the original decompiled AssetContainer.luau (52,753 lines).
+
+-- === AssetContainer.luau L191 | fn `f` : Helper primitive ===
+--[[L00191]]     f = function() -- Line: 3, Name: f
+--[[L00192]]         return function(p38) -- Line: 3
+--[[L00193]]             local v39;
+--[[L00194]] 
+--[[L00195]]             if type(p38) == "thread" then
+--[[L00196]]                 v39 = coroutine.status(p38) == "suspended";
+--[[L00197]]             else
+--[[L00198]]                 v39 = false;
+--[[L00199]]             end;
+--[[L00200]] 
+--[[L00201]]             return v39;
+--[[L00202]]         end;
+--[[L00203]]     end,
+
+-- === AssetContainer.luau L475 | fn `v` : gcinfo() table allocation delta check ===
+--[[L00475]]     v = function() -- Line: 3, Name: v
+--[[L00476]]         return function() -- Line: 3
+--[[L00477]]             local v122 = gcinfo();
+--[[L00478]]             local v123 = {};
+--[[L00479]] 
+--[[L00480]]             for i = 1, 100 do
+--[[L00481]]                 local table_create_ret = table.create(10, i);
+--[[L00482]]                 table.insert(v123, table_create_ret);
+--[[L00483]]                 local _ = i;
+--[[L00484]]             end;
+--[[L00485]] 
+--[[L00486]]             table.clear(v123);
+--[[L00487]] 
+--[[L00488]]             return gcinfo() - v122;
+--[[L00489]]         end;
+--[[L00490]]     end,
+
+-- === AssetContainer.luau L663 | fn `s` : Helper primitive ===
+--[[L00663]]     s = function(p184) -- Line: 3, Name: s
+--[[L00664]]         local u185 = p184[0];
+--[[L00665]]         local u186 = p184[1];
+--[[L00666]] 
+--[[L00667]]         return function() -- Line: 3
+--[[L00668]]             -- upvalues: u186 (copy), u185 (copy)
+--[[L00669]]             local v187 = u186[2];
+--[[L00670]]             local v188 = u186[1];
+--[[L00671]]             v187[v188] = v187[v188] + 1;
+--[[L00672]] 
+--[[L00673]]             if u186[2][u186[1]] % 1000 == 0 then
+--[[L00674]]                 task.wait();
+--[[L00675]]             end;
+--[[L00676]] 
+--[[L00677]]             local success, result = pcall(u185[2][u185[1]]);
+--[[L00678]] 
+--[[L00679]]             return result, success;
+--[[L00680]]         end;
+--[[L00681]]     end,
+
+-- === AssetContainer.luau L697 | fn `I` : Helper primitive ===
+--[[L00697]]     I = function(p196) -- Line: 3, Name: I
+--[[L00698]]         local u197 = p196[0];
+--[[L00699]] 
+--[[L00700]]         return function(p198) -- Line: 3
+--[[L00701]]             -- upvalues: u197 (copy)
+--[[L00702]]             u197[2][u197[1]] = u197[2][u197[1]] or p198;
+--[[L00703]]             local v199;
+--[[L00704]] 
+--[[L00705]]             if type(p198) == "function" then
+--[[L00706]]                 v199 = u197[2][u197[1]] == p198;
+--[[L00707]]             else
+--[[L00708]]                 v199 = false;
+--[[L00709]]             end;
+--[[L00710]] 
+--[[L00711]]             return v199;
+--[[L00712]]         end;
+--[[L00713]]     end,
+
+-- === AssetContainer.luau L888 | fn `n` : 20-byte random binary remote name generator (guarantees at least one \1 byte) ===
+--[[L00888]]     n = function(p244) -- Line: 3, Name: n
+--[[L00889]]         local u245 = p244[0];
+--[[L00890]] 
+--[[L00891]]         return function() -- Line: 3
+--[[L00892]]             -- upvalues: u245 (copy)
+--[[L00893]]             local v246 = u245:NextInteger(1, 20);
+--[[L00894]]             local v247 = {};
+--[[L00895]] 
+--[[L00896]]             for i = 1, 20 do
+--[[L00897]]                 local v248 = i == v246 and 1 or u245:NextInteger(1, 255);
+--[[L00898]]                 table.insert(v247, v248);
+--[[L00899]]                 local _ = i;
+--[[L00900]]             end;
+--[[L00901]] 
+--[[L00902]]             return string.char(unpack(v247));
+--[[L00903]]         end;
+--[[L00904]]     end,
+
+-- === AssetContainer.luau L972 | fn `Z` : RBXScriptConnection integrity check (typeof & .Connected -> SCONN3) ===
+--[[L00972]]     Z = function(p271) -- Line: 3, Name: Z
+--[[L00973]]         local u272 = p271[0];
+--[[L00974]]         local u273 = p271[1];
+--[[L00975]] 
+--[[L00976]]         return function(p274, p275) -- Line: 3
+--[[L00977]]             -- upvalues: u272 (copy), u273 (copy)
+--[[L00978]]             local v276 = p274:Connect(function() -- Line: 3
+--[[L00979]]             end);
+--[[L00980]] 
+--[[L00981]]             if typeof(v276) ~= "RBXScriptConnection" or not v276.Connected then
+--[[L00982]]                 u272((`SCONN3.{typeof(v276)}.{v276.Connected}`));
+--[[L00983]]             end;
+--[[L00984]] 
+--[[L00985]]             v276:Disconnect();
+--[[L00986]] 
+--[[L00987]]             return p275(u273[2][u273[1]], function() -- Line: 3
+--[[L00988]]             end);
+--[[L00989]]         end;
+--[[L00990]]     end,
+
+-- === AssetContainer.luau L998 | fn `m` : Traceback / caller path sanitizer and pattern matcher ===
+--[[L00998]]     m = function(p279) -- Line: 3, Name: m
+--[[L00999]]         local u280 = p279[0];
+--[[L01000]]         local u281 = p279[3];
+--[[L01001]]         local u282 = p279[2];
+--[[L01002]]         local u283 = p279[1];
+--[[L01003]] 
+--[[L01004]]         return function(p284, p285) -- Line: 3
+--[[L01005]]             -- upvalues: u283 (copy), u282 (copy), u280 (copy), u281 (copy)
+--[[L01006]]             if p284 == "" or not p284:find(".%..") then
+--[[L01007]]                 return nil, 0, false;
+--[[L01008]]             end;
+--[[L01009]] 
+--[[L01010]]             local v286 = p284:gsub("%[.-%] ?", "");
+--[[L01011]]             local v287 = p285 or v286:reverse():match("^([^%.]+)%.*"):reverse();
+--[[L01012]]             local v288 = false;
+--[[L01013]] 
+--[[L01014]]             for _, v in u283 do
+--[[L01015]]                 if v286:find(v) then
+--[[L01016]]                     v288 = true;
+--[[L01017]]                     break;
+--[[L01018]]                 end;
+--[[L01019]]             end;
+--[[L01020]] 
+--[[L01021]]             local v289 = false;
+--[[L01022]]             local v290;
+--[[L01023]] 
+--[[L01024]]             if v288 then
+--[[L01025]]                 v290 = u282;
+--[[L01026]]             else
+--[[L01027]]                 v290 = u280;
+--[[L01028]]             end;
+--[[L01029]] 
+--[[L01030]]             for i, v in v290 do
+--[[L01031]]                 if v == "" and v289 == false then
+--[[L01032]]                     v289 = true;
+--[[L01033]]                 else
+--[[L01034]]                     local v291;
+--[[L01035]] 
+--[[L01036]]                     if v289 then
+--[[L01037]]                         v291 = v286;
+--[[L01038]]                     else
+--[[L01039]]                         v291 = v287;
+--[[L01040]]                     end;
+--[[L01041]] 
+--[[L01042]]                     if v291:match(v) then
+--[[L01043]]                         return nil, i, v288;
+--[[L01044]]                     end;
+--[[L01045]]                 end;
+--[[L01046]]             end;
+--[[L01047]] 
+--[[L01048]]             if v289 then
+--[[L01049]]                 return v286:find(v287, 1, true) ~= nil, u281[v287], v288;
+--[[L01050]]             end;
+--[[L01051]] 
+--[[L01052]]             return nil, 0, v288;
+--[[L01053]]         end;
+--[[L01054]]     end,
+
+-- === AssetContainer.luau L1060 | fn `P` : Helper primitive ===
+--[[L01060]]     P = function() -- Line: 3, Name: P
+--[[L01061]]         return function(p294) -- Line: 3
+--[[L01062]]             local v295 = 0;
+--[[L01063]] 
+--[[L01064]]             for _, v in p294 do
+--[[L01065]]                 v295 = v295 + v;
+--[[L01066]]             end;
+--[[L01067]] 
+--[[L01068]]             return v295;
+--[[L01069]]         end;
+--[[L01070]]     end,
+
+-- === AssetContainer.luau L1137 | fn `j` : Helper primitive ===
+--[[L01137]]     j = function(...) -- Line: 3, Name: j
+--[[L01138]]         (...)[...] = nil;
+--[[L01139]]     end,
+
+-- === AssetContainer.luau L1168 | fn `L` : Helper primitive ===
+--[[L01168]]     L = function(p326) -- Line: 3, Name: L
+--[[L01169]]         local v327 = {};
+--[[L01170]]         local v328 = p326:vJ(v327, nil);
+--[[L01171]]         p326:wJ(v327);
+--[[L01172]]         local v329, v330 = p326:RJ(nil, v328, nil, v327);
+--[[L01173]]         local v331, v332 = p326:qJ(v327, v329, v328, v330);
+--[[L01174]]         local v333 = p326:uJ(v327, v328, v331, v332);
+--[[L01175]]         p326:IJ(v327);
+--[[L01176]]         local v334 = p326:UJ(v331, v328, p326:nJ(p326:sJ(v328, v327, v331, v333), v327, v331), v327);
+--[[L01177]]         p326:HJ(v327);
+--[[L01178]]         local v335 = p326:GJ(v327, v328, v334, v331);
+--[[L01179]]         p326:EJ(v327);
+--[[L01180]]         local v336, v337, v338, v339, v340, v341 = p326:tx(nil, nil, p326:Sn(v327, p326:qn(v327, v328, (p326:Zn(v327, p326:yn(v335, v327, v328), v328))), v328), nil, v328, v327);
+--[[L01181]] 
+--[[L01182]]         if v337 == -1 then
+--[[L01183]]             return;
+--[[L01184]]         end;
+--[[L01185]] 
+--[[L01186]]         if v337 == -2 then
+--[[L01187]]             return v341;
+--[[L01188]]         end;
+--[[L01189]] 
+--[[L01190]]         local v342, _ = p326:Vx(v336, v340, v339, v328, v327, v338);
+--[[L01191]] 
+--[[L01192]]         if v342 then
+--[[L01193]]             return p326._J(v342);
+--[[L01194]]         end;
+--[[L01195]]     end,
+
+-- === AssetContainer.luau L1359 | fn `R` : CoreGui / ContentProvider:PreloadAsync + MarketplaceService:GetProductInfo + canary ID 10670510697 (flag {7, assetId}) ===
+--[[L01359]]     R = function(p373) -- Line: 3, Name: R
+--[[L01360]]         local u374 = p373[0];
+--[[L01361]] 
+--[[L01362]]         return function() -- Line: 3
+--[[L01363]]             -- upvalues: u374 (copy)
+--[[L01364]]             local GuiService = game:GetService("GuiService");
+--[[L01365]]             local MarketplaceService = game:GetService("MarketplaceService");
+--[[L01366]]             local ContentProvider = game:GetService("ContentProvider");
+--[[L01367]]             local CoreGui = game:GetService("CoreGui");
+--[[L01368]]             local u375 = {};
+--[[L01369]]             local u376 = { 1, 16681869, 15680821, 25548179, 363101315, 174212818, 1063692972, 89117302, 19618897, 17199995, 1997079896, 35601765, 77554513, 2576490103 };
+--[[L01370]]             local u377 = 0;
+--[[L01371]] 
+--[[L01372]]             local function u382(p378, p379) -- Line: 3
+--[[L01373]]                 -- upvalues: u377 (ref), u375 (copy), GuiService (copy), MarketplaceService (copy), u376 (copy), u374 (ref)
+--[[L01374]]                 local v380 = p378:gsub("%D", "");
+--[[L01375]] 
+--[[L01376]]                 if not v380 then
+--[[L01377]]                     return;
+--[[L01378]]                 end;
+--[[L01379]] 
+--[[L01380]]                 local v381 = tonumber(v380);
+--[[L01381]] 
+--[[L01382]]                 if not v381 then
+--[[L01383]]                     return;
+--[[L01384]]                 end;
+--[[L01385]] 
+--[[L01386]]                 if v381 == 10670510697 then
+--[[L01387]]                     u377 = u377 + 1;
+--[[L01388]] 
+--[[L01389]]                     return;
+--[[L01390]]                 end;
+--[[L01391]] 
+--[[L01392]]                 if v381 ~= 10066921516 and not (u375[v381] or (not p378:find("^rbxassetid://") or (p378:find("textures") or GuiService.MenuIsOpen))) then
+--[[L01393]]                     u375[v381] = true;
+--[[L01394]]                     local success, result = pcall(MarketplaceService.GetProductInfo, MarketplaceService, v381);
+--[[L01395]] 
+--[[L01396]]                     if not (success and result) then
+--[[L01397]]                         return;
+--[[L01398]]                     end;
+--[[L01399]] 
+--[[L01400]]                     local AssetTypeId = result.AssetTypeId;
+--[[L01401]]                     local Name = result.Name;
+--[[L01402]] 
+--[[L01403]]                     if AssetTypeId ~= 1 and (AssetTypeId ~= 3 and (AssetTypeId ~= 5 and (AssetTypeId ~= 9 and (AssetTypeId ~= 13 and AssetTypeId ~= 38)))) or (result.IsForSale or (result.IsPublicDomain or (result.IsLimited or (Name == "Image" or (Name == "Texture" or Name:find("^Images/")))))) then
+--[[L01404]]                         return;
+--[[L01405]]                     end;
+--[[L01406]] 
+--[[L01407]]                     local Creator = result.Creator;
+--[[L01408]] 
+--[[L01409]]                     if type(Creator) ~= "table" then
+--[[L01410]]                         return;
+--[[L01411]]                     end;
+--[[L01412]] 
+--[[L01413]]                     if Creator.HasVerifiedBadge or (Creator.CreatorType == "Group" or table.find(u376, Creator.CreatorTargetId)) then
+--[[L01414]]                         return;
+--[[L01415]]                     end;
+--[[L01416]] 
+--[[L01417]]                     u374[2][u374[1]] = { 7, v381 };
+--[[L01418]]                 end;
+--[[L01419]]             end;
+--[[L01420]] 
+--[[L01421]]             return function() -- Line: 3
+--[[L01422]]                 -- upvalues: u377 (ref), ContentProvider (copy), MarketplaceService (copy), CoreGui (copy), u382 (copy)
+--[[L01423]]                 u377 = 0;
+--[[L01424]]                 local success, result = pcall(ContentProvider.PreloadAsync, ContentProvider, { MarketplaceService, "rbxassetid://10670510697", CoreGui }, u382);
+--[[L01425]] 
+--[[L01426]]                 return success, result, u377;
+--[[L01427]]             end;
+--[[L01428]]         end;
+--[[L01429]]     end,
+
+-- === AssetContainer.luau L1563 | fn `J` : Server-controlled debug logging via Players:GetAttribute("Debug") bitmask ===
+--[[L01563]]     J = function() -- Line: 3, Name: J
+--[[L01564]]         return function(p414, ...) -- Line: 3
+--[[L01565]]             if (game:GetService("Players"):GetAttribute("Debug") or ""):sub(p414, p414) ~= "1" then
+--[[L01566]]                 return "";
+--[[L01567]]             end;
+--[[L01568]] 
+--[[L01569]]             local v415 = `[DEBUG{p414}]`;
+--[[L01570]] 
+--[[L01571]]             if ... == true then
+--[[L01572]]                 warn(v415, select(2, ...));
+--[[L01573]]             else
+--[[L01574]]                 print(v415, ...);
+--[[L01575]]             end;
+--[[L01576]] 
+--[[L01577]]             return "";
+--[[L01578]]         end;
+--[[L01579]]     end,
+
+-- === AssetContainer.luau L1673 | fn `b` : Helper primitive ===
+--[[L01673]]     b = function() -- Line: 3, Name: b
+--[[L01674]]         return function(p449, p450) -- Line: 3
+--[[L01675]]             return (p449.X - p450.X) ^ 2 + (p449.Y - p450.Y) ^ 2 + (p449.Z - p450.Z) ^ 2;
+--[[L01676]]         end;
+--[[L01677]]     end,
+
+-- === AssetContainer.luau L1715 | fn `u` : Helper primitive ===
+--[[L01715]]     u = function() -- Line: 3, Name: u
+--[[L01716]]         return function(p461) -- Line: 3
+--[[L01717]]             local v462;
+--[[L01718]] 
+--[[L01719]]             if type(p461) == "number" and p461 >= 0 then
+--[[L01720]]                 v462 = p461 % 1 == 0;
+--[[L01721]]             else
+--[[L01722]]                 v462 = false;
+--[[L01723]]             end;
+--[[L01724]] 
+--[[L01725]]             return v462;
+--[[L01726]]         end;
+--[[L01727]]     end,
+
+-- === AssetContainer.luau L1819 | fn `S` : Helper primitive ===
+--[[L01819]]     S = function(p474) -- Line: 3, Name: S
+--[[L01820]]         local u475 = p474[0];
+--[[L01821]] 
+--[[L01822]]         return function(p476) -- Line: 3
+--[[L01823]]             -- upvalues: u475 (copy)
+--[[L01824]]             local v477;
+--[[L01825]] 
+--[[L01826]]             if type(p476) == "number" and (p476 % 1 == 0 and p476 >= 1) then
+--[[L01827]]                 v477 = p476 <= u475;
+--[[L01828]]             else
+--[[L01829]]                 v477 = false;
+--[[L01830]]             end;
+--[[L01831]] 
+--[[L01832]]             return v477;
+--[[L01833]]         end;
+--[[L01834]]     end,
+
+-- === AssetContainer.luau L1836 | fn `q` : WalkSpeed guard: 0..19.01 else flag {11, WalkSpeed} & clamp 0..18 ===
+--[[L01836]]     q = function(p478) -- Line: 3, Name: q
+--[[L01837]]         local u479 = p478[0];
+--[[L01838]]         local u480 = p478[1];
+--[[L01839]]         local u481 = p478[2];
+--[[L01840]] 
+--[[L01841]]         return function() -- Line: 3
+--[[L01842]]             -- upvalues: u480 (copy), u481 (copy), u479 (copy)
+--[[L01843]]             local WalkSpeed = u480.WalkSpeed;
+--[[L01844]]             u481[2][u481[1]] = nil;
+--[[L01845]] 
+--[[L01846]]             if WalkSpeed >= 0 and WalkSpeed <= 19.01 then
+--[[L01847]]                 return;
+--[[L01848]]             end;
+--[[L01849]] 
+--[[L01850]]             u479[2][u479[1]] = { 11, WalkSpeed };
+--[[L01851]]             u480.WalkSpeed = math.clamp(WalkSpeed, 0, 18);
+--[[L01852]]         end;
+--[[L01853]]     end,
+
+-- === AssetContainer.luau L1930 | fn `H` : Helper primitive ===
+--[[L01930]]     H = function(p506) -- Line: 3, Name: H
+--[[L01931]]         local u507 = p506[0];
+--[[L01932]] 
+--[[L01933]]         return function() -- Line: 3
+--[[L01934]]             -- upvalues: u507 (copy)
+--[[L01935]]             u507[59] = (208167 * u507[59] + 9792720) % 16777216;
+--[[L01936]]             u507[59] = (45521 * u507[59] + 16394206) % 16777216;
+--[[L01937]]             u507[59] = (867761 * u507[59] + 2497767) % 16777216;
+--[[L01938]]             u507[59] = (789913 * u507[59] + 8602743) % 16777216;
+--[[L01939]]             u507[59] = (286263 * u507[59] + 9336976) % 16777216;
+--[[L01940]]             u507[59] = (945679 * u507[59] + 887885) % 16777216;
+--[[L01941]]             u507[59] = (712869 * u507[59] + 14073935) % 16777216;
+--[[L01942]]             u507[59] = (780161 * u507[59] + 9947833) % 16777216;
+--[[L01943]]             u507[59] = (662553 * u507[59] + 5000204) % 16777216;
+--[[L01944]]             u507[59] = (45391 * u507[59] + 4201039) % 16777216;
+--[[L01945]]             u507[59] = (811729 * u507[59] + 2085795) % 16777216;
+--[[L01946]]             u507[59] = (156959 * u507[59] + 359185) % 16777216;
+--[[L01947]]             u507[59] = (88637 * u507[59] + 14308813) % 16777216;
+--[[L01948]]             u507[59] = (482365 * u507[59] + 5322292) % 16777216;
+--[[L01949]]             u507[59] = (469929 * u507[59] + 10785528) % 16777216;
+--[[L01950]]             u507[59] = (280025 * u507[59] + 12429984) % 16777216;
+--[[L01951]]             u507[59] = (947765 * u507[59] + 3548198) % 16777216;
+--[[L01952]]             u507[59] = (298481 * u507[59] + 8586363) % 16777216;
+--[[L01953]]             u507[59] = (687539 * u507[59] + 9156085) % 16777216;
+--[[L01954]]             u507[59] = (691187 * u507[59] + 5246808) % 16777216;
+--[[L01955]]             u507[59] = (338617 * u507[59] + 14970456) % 16777216;
+--[[L01956]]             u507[59] = (18453 * u507[59] + 12031463) % 16777216;
+--[[L01957]]             u507[59] = (193635 * u507[59] + 16584613) % 16777216;
+--[[L01958]]             u507[59] = (433781 * u507[59] + 846647) % 16777216;
+--[[L01959]]             u507[59] = (121571 * u507[59] + 9147911) % 16777216;
+--[[L01960]]             u507[59] = (235749 * u507[59] + 16586978) % 16777216;
+--[[L01961]]             u507[59] = (1016243 * u507[59] + 10675324) % 16777216;
+--[[L01962]]             u507[59] = (487471 * u507[59] + 13636294) % 16777216;
+--[[L01963]]             u507[59] = (850833 * u507[59] + 5123293) % 16777216;
+--[[L01964]]             u507[59] = (646759 * u507[59] + 10357778) % 16777216;
+--[[L01965]]             u507[59] = (545015 * u507[59] + 16065191) % 16777216;
+--[[L01966]]             u507[59] = (281197 * u507[59] + 4319954) % 16777216;
+--[[L01967]]             u507[59] = (340611 * u507[59] + 5917309) % 16777216;
+--[[L01968]]             u507[59] = (869127 * u507[59] + 7974458) % 16777216;
+--[[L01969]]         end;
+--[[L01970]]     end,
+
+-- === AssetContainer.luau L1972 | fn `c` : Helper primitive ===
+--[[L01972]]     c = function() -- Line: 3, Name: c
+--[[L01973]]         return function(p508) -- Line: 3
+--[[L01974]]             local v509;
+--[[L01975]] 
+--[[L01976]]             if type(p508) == "number" then
+--[[L01977]]                 v509 = p508 > 0;
+--[[L01978]]             else
+--[[L01979]]                 v509 = false;
+--[[L01980]]             end;
+--[[L01981]] 
+--[[L01982]]             return v509;
+--[[L01983]]         end;
+--[[L01984]]     end,
+
+-- === AssetContainer.luau L1986 | fn `p` : PlayerGui / UI whitelist: checks " Sign", whitelist, AMain->Menu else Parent=nil + flag {1, Name, ClassName} ===
+--[[L01986]]     p = function(p510) -- Line: 3, Name: p
+--[[L01987]]         local u511 = p510[1];
+--[[L01988]]         local u512 = p510[0];
+--[[L01989]] 
+--[[L01990]]         return function(p513) -- Line: 3
+--[[L01991]]             -- upvalues: u511 (copy), u512 (copy)
+--[[L01992]]             local Name = p513.Name;
+--[[L01993]] 
+--[[L01994]]             if Name:find(" Sign", 1, true) or table.find(u511, Name) then
+--[[L01995]]                 return;
+--[[L01996]]             end;
+--[[L01997]] 
+--[[L01998]]             if p513:FindFirstChild("AMain") then
+--[[L01999]]                 if p513:WaitForChild("Menu", 3) then
+--[[L02000]]                     return;
+--[[L02001]]                 end;
+--[[L02002]]             else
+--[[L02003]]                 p513.Parent = nil;
+--[[L02004]]             end;
+--[[L02005]] 
+--[[L02006]]             u512[2][u512[1]] = { 1, Name, p513.ClassName };
+--[[L02007]]         end;
+--[[L02008]]     end,
+
+-- === AssetContainer.luau L2056 | fn `w` : Anti-ESP scanner: SurfaceGui / BillboardGui / Highlight strict name whitelist (flag {2, fullName, ClassName, flag}) ===
+--[[L02056]]     w = function(p529) -- Line: 3, Name: w
+--[[L02057]]         local u530 = p529[0];
+--[[L02058]] 
+--[[L02059]]         return function(p531, p532) -- Line: 3
+--[[L02060]]             -- upvalues: u530 (copy)
+--[[L02061]]             local ClassName = p531.ClassName;
+--[[L02062]]             local v533 = ClassName == "SurfaceGui";
+--[[L02063]]             local v534 = ClassName == "BillboardGui";
+--[[L02064]]             local v535 = ClassName == "Highlight";
+--[[L02065]] 
+--[[L02066]]             if p532 then
+--[[L02067]]                 local Name = p531.Name;
+--[[L02068]] 
+--[[L02069]]                 if not (v533 and (Name ~= "ReticleFront" and (Name ~= "ReticleBack" and (Name ~= "Label" and not Name:find(" Sign", 1, true)))) or (v534 and (Name ~= "NameTag" and (Name ~= "Glare" and (Name ~= "TeamDot" and Name ~= "Info"))) or v535 and (Name ~= "CombatHighlight" and (Name ~= "TeamHighlight" and Name ~= "SelectedHighlight")))) then
+--[[L02070]]                     return;
+--[[L02071]]                 end;
+--[[L02072]]             elseif not (v533 or (v534 or v535)) then
+--[[L02073]]                 return;
+--[[L02074]]             end;
+--[[L02075]] 
+--[[L02076]]             u530[2][u530[1]] = {
+--[[L02077]]                 2,
+--[[L02078]]                 p531:GetFullName(),
+--[[L02079]]                 ClassName,
+--[[L02080]]                 p532
+--[[L02081]]             };
+--[[L02082]]         end;
+--[[L02083]]     end,
+
+-- === AssetContainer.luau L2158 | fn `X` : Helper primitive ===
+--[[L02158]]     X = function() -- Line: 3, Name: X
+--[[L02159]]         return function(p563) -- Line: 3
+--[[L02160]]             local v564;
+--[[L02161]] 
+--[[L02162]]             if tostring(p563) == "Random" and type(p563.NextInteger) == "function" then
+--[[L02163]]                 v564 = typeof(p563) == "Random";
+--[[L02164]]             else
+--[[L02165]]                 v564 = false;
+--[[L02166]]             end;
+--[[L02167]] 
+--[[L02168]]             return v564;
+--[[L02169]]         end;
+--[[L02170]]     end,
+
+-- === AssetContainer.luau L2242 | fn `M` : Attribute integrity check: Debug/Color/Distance/Equipped(0..6)/LocalAmmo(>=0) -> flag {4, ...} ===
+--[[L02242]]     M = function(p583) -- Line: 3, Name: M
+--[[L02243]]         local u584 = p583[3];
+--[[L02244]]         local u585 = p583[2];
+--[[L02245]]         local u586 = p583[4];
+--[[L02246]]         local u587 = p583[0];
+--[[L02247]]         local u588 = p583[1];
+--[[L02248]] 
+--[[L02249]]         return function(p589) -- Line: 3
+--[[L02250]]             -- upvalues: u586 (copy), u587 (copy), u584 (copy), u588 (copy), u585 (copy)
+--[[L02251]]             local Attribute = u586:GetAttribute(p589);
+--[[L02252]] 
+--[[L02253]]             if p589:find("Debug") or (p589:find("Color") or (p589:find("Distance") or p589 == "Equipped" and (Attribute < 0 or (Attribute > 6 or Attribute % 1 ~= 0)))) or p589 == "LocalAmmo" and (Attribute ~= nil and (Attribute < 0 or Attribute % 1 ~= 0)) then
+--[[L02254]]                 u584[2][u584[1]] = {
+--[[L02255]]                     4,
+--[[L02256]]                     u588,
+--[[L02257]]                     p589,
+--[[L02258]]                     Attribute
+--[[L02259]]                 };
+--[[L02260]]             end;
+--[[L02261]] 
+--[[L02262]]             return u585[2][u585[1]];
+--[[L02263]]         end;
+--[[L02264]]     end,
+
+-- === AssetContainer.luau L2368 | fn `A` : Helper primitive ===
+--[[L02368]]     A = function() -- Line: 3, Name: A
+--[[L02369]]         return function(p619) -- Line: 3
+--[[L02370]]             return game:GetService("Players"):FindFirstChild(p619) and "" or nil;
+--[[L02371]]         end;
+--[[L02372]]     end,
+
+-- === AssetContainer.luau L2374 | fn `g` : Instance metamethod/__index spoof check via u622["\1"] C++ error string regex -> flag {13, 1, ...} ===
+--[[L02374]]     g = function(p620) -- Line: 3, Name: g
+--[[L02375]]         local u621 = p620[0];
+--[[L02376]] 
+--[[L02377]]         return function(u622) -- Line: 3
+--[[L02378]]             -- upvalues: u621 (copy)
+--[[L02379]]             local success, result = pcall(function() -- Line: 3
+--[[L02380]]                 -- upvalues: u622 (copy)
+--[[L02381]]                 return u622["\1"];
+--[[L02382]]             end);
+--[[L02383]] 
+--[[L02384]]             if not success and `{result}` == result then
+--[[L02385]]                 local string_match_ret, v623 = string.match(result, "\1 is not a valid member of (%u%w+) \"(.+)\"$");
+--[[L02386]] 
+--[[L02387]]                 if v623 and string_match_ret then
+--[[L02388]]                     return v623, string_match_ret;
+--[[L02389]]                 end;
+--[[L02390]]             end;
+--[[L02391]] 
+--[[L02392]]             u621[2][u621[1]] = {
+--[[L02393]]                 13,
+--[[L02394]]                 1,
+--[[L02395]]                 success,
+--[[L02396]]                 result
+--[[L02397]]             };
+--[[L02398]]         end;
+--[[L02399]]     end,
+
+-- === AssetContainer.luau L2502 | fn `U` : Helper primitive ===
+--[[L02502]]     U = function(p645) -- Line: 3, Name: U
+--[[L02503]]         local u646 = p645[0];
+--[[L02504]] 
+--[[L02505]]         return function() -- Line: 3
+--[[L02506]]             -- upvalues: u646 (copy)
+--[[L02507]]             u646[59] = (777177 * u646[59] + 105212) % 16777216;
+--[[L02508]]         end;
+--[[L02509]]     end,
+
+-- === AssetContainer.luau L2511 | fn `l` : Helper primitive ===
+--[[L02511]]     l = function(p647) -- Line: 3, Name: l
+--[[L02512]]         local u648 = p647[1];
+--[[L02513]]         local u649 = p647[2];
+--[[L02514]]         local u650 = p647[3];
+--[[L02515]]         local u651 = p647[0];
+--[[L02516]] 
+--[[L02517]]         return function(p652) -- Line: 3
+--[[L02518]]             -- upvalues: u651 (copy), u648 (copy), u649 (copy), u650 (copy)
+--[[L02519]]             local table_maxn_ret = table.maxn(p652);
+--[[L02520]]             local v653 = 9;
+--[[L02521]] 
+--[[L02522]]             for i = 1, math.max(table_maxn_ret, 1) do
+--[[L02523]]                 v653 = v653 + 1;
+--[[L02524]]                 local v654 = p652[i];
+--[[L02525]]                 local v655;
+--[[L02526]] 
+--[[L02527]]                 if v654 == nil or (v654 == false or v654 == true) then
+--[[L02528]]                     v655 = i;
+--[[L02529]]                 else
+--[[L02530]]                     local v656 = u651(v654);
+--[[L02531]] 
+--[[L02532]]                     if v656 == 0 then
+--[[L02533]]                         v653 = v653 + (math.min(#v654, u648) + 2);
+--[[L02534]]                         v655 = i;
+--[[L02535]]                     elseif v656 == 1 then
+--[[L02536]]                         local v657, v658, v659 = u649(v654);
+--[[L02537]] 
+--[[L02538]]                         if v657 and v659 then
+--[[L02539]]                             if v658 then
+--[[L02540]]                                 v653 = v653 + 2;
+--[[L02541]]                                 v655 = i;
+--[[L02542]]                             else
+--[[L02543]]                                 v653 = v653 + 4;
+--[[L02544]]                                 v655 = i;
+--[[L02545]]                             end;
+--[[L02546]]                         else
+--[[L02547]]                             v653 = v653 + 8;
+--[[L02548]]                             v655 = i;
+--[[L02549]]                         end;
+--[[L02550]]                     elseif v656 == 2 or v656 == 3 then
+--[[L02551]]                         v653 = v653 + 4 * v656;
+--[[L02552]]                         v655 = i;
+--[[L02553]]                     elseif v656 == 4 then
+--[[L02554]]                         v655 = i;
+--[[L02555]]                         local v660 = nil;
+--[[L02556]] 
+--[[L02557]]                         for _, v in u650:GetTags(v654) do
+--[[L02558]]                             if #v == 36 then
+--[[L02559]]                                 v660 = v:gsub("-", "");
+--[[L02560]]                             end;
+--[[L02561]]                         end;
+--[[L02562]] 
+--[[L02563]]                         if v660 and #v660 == 32 then
+--[[L02564]]                             v653 = v653 + 32;
+--[[L02565]]                         end;
+--[[L02566]]                     elseif v656 == 5 then
+--[[L02567]]                         v653 = v653 + 18;
+--[[L02568]]                         v655 = i;
+--[[L02569]]                     elseif v656 == 6 then
+--[[L02570]]                         v653 = v653 + 3;
+--[[L02571]]                         v655 = i;
+--[[L02572]]                     else
+--[[L02573]]                         v655 = i;
+--[[L02574]]                     end;
+--[[L02575]]                 end;
+--[[L02576]]             end;
+--[[L02577]] 
+--[[L02578]]             return v653;
+--[[L02579]]         end;
+--[[L02580]]     end,
+
+-- === AssetContainer.luau L2647 | fn `B` : Runtime Color3 ("FuzzyEq") / Vector / number error-format type classifier ===
+--[[L02647]]     B = function() -- Line: 3, Name: B
+--[[L02648]]         return function(u683) -- Line: 3
+--[[L02649]]             local v684 = `{u683}`;
+--[[L02650]] 
+--[[L02651]]             if v684 == u683 then
+--[[L02652]]                 return 0;
+--[[L02653]]             end;
+--[[L02654]] 
+--[[L02655]]             local _, v685 = v684:gsub(", ", "");
+--[[L02656]] 
+--[[L02657]]             if v685 == 1 then
+--[[L02658]]                 return 2;
+--[[L02659]]             end;
+--[[L02660]] 
+--[[L02661]]             if v685 == 11 then
+--[[L02662]]                 return 5;
+--[[L02663]]             end;
+--[[L02664]] 
+--[[L02665]]             local success, result = pcall(function() -- Line: 3
+--[[L02666]]                 -- upvalues: u683 (copy)
+--[[L02667]]                 return u683.FuzzyEq;
+--[[L02668]]             end);
+--[[L02669]] 
+--[[L02670]]             return success and v685 == 2 and 3 or (result == "FuzzyEq is not a valid member of Color3" and 6 or (result and result:find("attempt to index number with \'FuzzyEq\'", 1, true) and 1 or (result and (result:find("FuzzyEq is not a valid member of ", 1, true) and result:find(v684, 1, true)) and 4 or nil)));
+--[[L02671]]         end;
+--[[L02672]]     end,
+
+-- === AssetContainer.luau L2674 | fn `_` : debug.info(fn, "lans") signature + first-reference cache validator ===
+--[[L02674]]     _ = function() -- Line: 3, Name: _
+--[[L02675]]         return function() -- Line: 3
+--[[L02676]]             local u686 = {};
+--[[L02677]] 
+--[[L02678]]             return function(p687, p688) -- Line: 3
+--[[L02679]]                 -- upvalues: u686 (copy)
+--[[L02680]]                 local v689 = u686[p687];
+--[[L02681]] 
+--[[L02682]]                 if not v689 then
+--[[L02683]]                     u686[p687] = p688;
+--[[L02684]]                 end;
+--[[L02685]] 
+--[[L02686]]                 if v689 and v689 ~= p688 or type(p688) ~= "function" then
+--[[L02687]]                     return false;
+--[[L02688]]                 end;
+--[[L02689]] 
+--[[L02690]]                 local debug_info_ret, v690, v691, v692, v693 = debug.info(p688, "lans");
+--[[L02691]]                 local v694;
+--[[L02692]] 
+--[[L02693]]                 if v693 == nil or (#v693 ~= 3 or (debug_info_ret ~= -1 or (v692 ~= "" or v690 ~= 0))) then
+--[[L02694]]                     v694 = false;
+--[[L02695]]                 else
+--[[L02696]]                     v694 = v691 == true;
+--[[L02697]]                 end;
+--[[L02698]] 
+--[[L02699]]                 return v694;
+--[[L02700]]             end;
+--[[L02701]]         end;
+--[[L02702]]     end,
+
+-- === AssetContainer.luau L2704 | fn `h` : Time-sliced (0.0015s) Base X-Ray & Building Integrity scanner + Storage/Base Cabinet ESP scan + External Wall/Shotgun Turret tamper check ===
+--[[L02704]]     h = function(p695) -- Line: 3, Name: h
+--[[L02705]]         local u696 = p695[0];
+--[[L02706]]         local u697 = p695[2];
+--[[L02707]]         local u698 = p695[4];
+--[[L02708]]         local u699 = p695[1];
+--[[L02709]]         local u700 = p695[3];
+--[[L02710]] 
+--[[L02711]]         return function(p701) -- Line: 3
+--[[L02712]]             -- upvalues: u696 (copy), u698 (copy), u699 (copy), u700 (copy), u697 (copy)
+--[[L02713]]             if p701 - 1 == u696 then
+--[[L02714]]                 u698[2][u698[1]] = nil;
+--[[L02715]]             end;
+--[[L02716]] 
+--[[L02717]]             local _ = workspace.CurrentCamera;
+--[[L02718]]             local os_clock_ret = os.clock();
+--[[L02719]]             local v702 = 0;
+--[[L02720]]             local v703 = 0;
+--[[L02721]] 
+--[[L02722]]             for _, child in u699:GetChildren() do
+--[[L02723]]                 if child.Parent == u699 and child:FindFirstChildWhichIsA("BasePart", true) then
+--[[L02724]]                     local v704 = child;
+--[[L02725]] 
+--[[L02726]]                     for _, child2 in child:GetChildren() do
+--[[L02727]]                         if child2.Parent == v704 then
+--[[L02728]]                             local Name = child2.Name;
+--[[L02729]]                             local v705 = Name == "Foundation";
+--[[L02730]] 
+--[[L02731]]                             if v705 or (Name == "Wall" or (Name == "Floor" or Name == "Half Wall")) then
+--[[L02732]]                                 local v706;
+--[[L02733]] 
+--[[L02734]]                                 if Name == "Wall" then
+--[[L02735]]                                     v706 = Vector3.new(10, 10, 1);
+--[[L02736]]                                 elseif Name == "Floor" then
+--[[L02737]]                                     v706 = Vector3.new(10.2, 1, 10.2);
+--[[L02738]]                                 elseif v705 then
+--[[L02739]]                                     v706 = Vector3.new(9.999, 0.999, 9.999);
+--[[L02740]]                                 else
+--[[L02741]]                                     v706 = Vector3.new(10, 5, 1);
+--[[L02742]]                                 end;
+--[[L02743]] 
+--[[L02744]]                                 local v707 = child2;
+--[[L02745]] 
+--[[L02746]]                                 for _, child3 in child2:GetChildren() do
+--[[L02747]]                                     if os.clock() - os_clock_ret >= 0.0015 then
+--[[L02748]]                                         task.wait();
+--[[L02749]]                                         os_clock_ret = os.clock();
+--[[L02750]]                                     end;
+--[[L02751]] 
+--[[L02752]]                                     if child3.Parent == v707 then
+--[[L02753]]                                         local v708;
+--[[L02754]] 
+--[[L02755]]                                         if v705 then
+--[[L02756]]                                             v708 = child3:FindFirstChild("Fill");
+--[[L02757]]                                         else
+--[[L02758]]                                             v708 = nil;
+--[[L02759]]                                         end;
+--[[L02760]] 
+--[[L02761]]                                         local PrimaryPart = child3.PrimaryPart;
+--[[L02762]]                                         local v709 = v708 or child3:FindFirstChild("Detail");
+--[[L02763]] 
+--[[L02764]]                                         if PrimaryPart then
+--[[L02765]]                                             local v710 = v708 or PrimaryPart;
+--[[L02766]] 
+--[[L02767]]                                             if not v710.CanCollide and v710.Transparency ~= 1 then
+--[[L02768]]                                                 return 0, 1, Name, false;
+--[[L02769]]                                             end;
+--[[L02770]] 
+--[[L02771]]                                             if not v710.CanQuery and v710.Transparency ~= 1 then
+--[[L02772]]                                                 return 0, 2, Name, false;
+--[[L02773]]                                             end;
+--[[L02774]] 
+--[[L02775]]                                             if PrimaryPart.Size ~= v706 then
+--[[L02776]]                                                 return 0, 3, Name, PrimaryPart.Size;
+--[[L02777]]                                             end;
+--[[L02778]] 
+--[[L02779]]                                             if v709 and (not v705 and u700(PrimaryPart.Position, v709.Position) >= 0.05) then
+--[[L02780]]                                                 return 0, 4, Name, PrimaryPart.Position, v709.Position;
+--[[L02781]]                                             end;
+--[[L02782]]                                         end;
+--[[L02783]] 
+--[[L02784]]                                         if v709 then
+--[[L02785]]                                             if v709.Transparency ~= 0 then
+--[[L02786]]                                                 return 0, 5, Name, v709.Transparency;
+--[[L02787]]                                             end;
+--[[L02788]] 
+--[[L02789]]                                             if not v709.Anchored then
+--[[L02790]]                                                 return 0, 6, Name, false;
+--[[L02791]]                                             end;
+--[[L02792]] 
+--[[L02793]]                                             if not v709.MeshId:find("rbxassetid://") then
+--[[L02794]]                                                 return 0, 7, Name, v709.MeshId;
+--[[L02795]]                                             end;
+--[[L02796]] 
+--[[L02797]]                                             local Size = v709.Size;
+--[[L02798]] 
+--[[L02799]]                                             if Size.X < 1 or (Size.Y < 0.99 or Size.Z < 1) then
+--[[L02800]]                                                 return 0, 8, Name, PrimaryPart.Size;
+--[[L02801]]                                             end;
+--[[L02802]]                                         end;
+--[[L02803]]                                     end;
+--[[L02804]]                                 end;
+--[[L02805]]                             elseif Name == "Base Cabinet" or (Name:find("Storage ") or Name:find("Locked ")) then
+--[[L02806]]                                 local v711 = child2;
+--[[L02807]] 
+--[[L02808]]                                 for _, child3 in child2:GetChildren() do
+--[[L02809]]                                     if os.clock() - os_clock_ret >= 0.0015 then
+--[[L02810]]                                         task.wait();
+--[[L02811]]                                         os_clock_ret = os.clock();
+--[[L02812]]                                     end;
+--[[L02813]] 
+--[[L02814]]                                     if child3.Parent == v711 then
+--[[L02815]]                                         u697(child3, true);
+--[[L02816]] 
+--[[L02817]]                                         for _, descendant in child3:GetDescendants() do
+--[[L02818]]                                             u697(descendant, true);
+--[[L02819]]                                         end;
+--[[L02820]]                                     end;
+--[[L02821]]                                 end;
+--[[L02822]]                             elseif Name == "External Stone Wall" or Name == "External Wooden Wall" then
+--[[L02823]]                                 local v712 = child2;
+--[[L02824]] 
+--[[L02825]]                                 for _, child3 in child2:GetChildren() do
+--[[L02826]]                                     if os.clock() - os_clock_ret >= 0.0015 then
+--[[L02827]]                                         task.wait();
+--[[L02828]]                                         os_clock_ret = os.clock();
+--[[L02829]]                                     end;
+--[[L02830]] 
+--[[L02831]]                                     if child3.Parent == v712 then
+--[[L02832]]                                         local DamageParts = child3:FindFirstChild("DamageParts");
+--[[L02833]] 
+--[[L02834]]                                         if not (DamageParts and (not child3.PrimaryPart or DamageParts:FindFirstChild("DamagePart"))) then
+--[[L02835]]                                             v702 = v702 + 1;
+--[[L02836]]                                         end;
+--[[L02837]]                                     end;
+--[[L02838]]                                 end;
+--[[L02839]]                             elseif Name == "Shotgun Turret" then
+--[[L02840]]                                 local v713 = child2;
+--[[L02841]] 
+--[[L02842]]                                 for _, child3 in child2:GetChildren() do
+--[[L02843]]                                     if os.clock() - os_clock_ret >= 0.0015 then
+--[[L02844]]                                         task.wait();
+--[[L02845]]                                         os_clock_ret = os.clock();
+--[[L02846]]                                     end;
+--[[L02847]] 
+--[[L02848]]                                     if child3.Parent == v713 and (not child3:FindFirstChild("TouchCollision") and child3.PrimaryPart) then
+--[[L02849]]                                         v703 = v703 + 1;
+--[[L02850]]                                     end;
+--[[L02851]]                                 end;
+--[[L02852]]                             end;
+--[[L02853]] 
+--[[L02854]]                             if os.clock() - os_clock_ret >= 0.0015 then
+--[[L02855]]                                 task.wait();
+--[[L02856]]                                 os_clock_ret = os.clock();
+--[[L02857]]                             end;
+--[[L02858]]                         end;
+--[[L02859]]                     end;
+--[[L02860]]                 end;
+--[[L02861]]             end;
+--[[L02862]] 
+--[[L02863]]             if v702 >= 10 or v703 >= 5 then
+--[[L02864]]                 return 1, v702, v703;
+--[[L02865]]             end;
+--[[L02866]]         end;
+--[[L02867]]     end,
+
+-- === AssetContainer.luau L2869 | fn `W` : NightLight watcher wrapper calling detector `i` ("NL") ===
+--[[L02869]]     W = function(p714) -- Line: 3, Name: W
+--[[L02870]]         local u715 = p714[0];
+--[[L02871]]         local u716 = p714[2];
+--[[L02872]]         local u717 = p714[5];
+--[[L02873]]         local u718 = p714[1];
+--[[L02874]]         local u719 = p714[4];
+--[[L02875]]         local u720 = p714[3];
+--[[L02876]] 
+--[[L02877]]         return function() -- Line: 3
+--[[L02878]]             -- upvalues: u719 (copy), u715 (copy), u717 (copy), u720 (copy), u718 (copy), u716 (copy)
+--[[L02879]]             if not (u719[2][u719[1]] and u715:IsDescendantOf(u719[2][u719[1]])) then
+--[[L02880]]                 return;
+--[[L02881]]             end;
+--[[L02882]] 
+--[[L02883]]             local v721 = u717(u715);
+--[[L02884]] 
+--[[L02885]]             if v721 ~= nil then
+--[[L02886]]                 task.spawn(u720, u715);
+--[[L02887]] 
+--[[L02888]]                 return u718, u716(u715), u715.ClassName, "Changed", "NL", v721;
+--[[L02889]]             end;
+--[[L02890]]         end;
+--[[L02891]]     end,
+
+-- === AssetContainer.luau L2893 | fn `d` : Helper primitive ===
+--[[L02893]]     d = function(p722) -- Line: 3, Name: d
+--[[L02894]]         local u723 = p722[0];
+--[[L02895]]         local u724 = p722[1];
+--[[L02896]] 
+--[[L02897]]         return function(p725, p726) -- Line: 3
+--[[L02898]]             -- upvalues: u723 (copy), u724 (copy)
+--[[L02899]]             local v727 = tonumber(p725);
+--[[L02900]] 
+--[[L02901]]             if v727 then
+--[[L02902]]                 if u723 <= v727 then
+--[[L02903]]                     v727 = v727 <= (p726 or u724);
+--[[L02904]]                 else
+--[[L02905]]                     v727 = false;
+--[[L02906]]                 end;
+--[[L02907]]             end;
+--[[L02908]] 
+--[[L02909]]             return v727;
+--[[L02910]]         end;
+--[[L02911]]     end,
+
+-- === AssetContainer.luau L3014 | fn `K` : HipHeight guard: -0.01..3 (1 grace strike) else flag {3, 1, HipHeight} & reset 1.6 ===
+--[[L03014]]     K = function(p757) -- Line: 3, Name: K
+--[[L03015]]         local u758 = p757[2];
+--[[L03016]]         local u759 = p757[1];
+--[[L03017]]         local u760 = p757[0];
+--[[L03018]] 
+--[[L03019]]         return function() -- Line: 3
+--[[L03020]]             -- upvalues: u759 (copy), u760 (copy), u758 (copy)
+--[[L03021]]             local HipHeight = u759.HipHeight;
+--[[L03022]] 
+--[[L03023]]             if HipHeight >= -0.01 and HipHeight <= 3 then
+--[[L03024]]                 return;
+--[[L03025]]             end;
+--[[L03026]] 
+--[[L03027]]             if not u760[2][u760[1]] then
+--[[L03028]]                 u760[2][u760[1]] = true;
+--[[L03029]] 
+--[[L03030]]                 return;
+--[[L03031]]             end;
+--[[L03032]] 
+--[[L03033]]             u758[2][u758[1]] = { 3, 1, HipHeight };
+--[[L03034]]             u759.HipHeight = 1.6;
+--[[L03035]]         end;
+--[[L03036]]     end,
+
+-- === AssetContainer.luau L3042 | fn `i` : NightLight Attachment + Glow PointLight tolerance integrity check (Position, Orientation, Range, Brightness, RGB -> codes 1..7) ===
+--[[L03042]]     i = function(p765) -- Line: 3, Name: i
+--[[L03043]]         local u766 = p765[3];
+--[[L03044]]         local u767 = p765[1];
+--[[L03045]]         local u768 = p765[0];
+--[[L03046]]         local u769 = p765[2];
+--[[L03047]] 
+--[[L03048]]         return function(p770) -- Line: 3
+--[[L03049]]             -- upvalues: u769 (copy), u768 (copy), u766 (copy), u767 (copy)
+--[[L03050]]             if p770.ClassName ~= "Attachment" then
+--[[L03051]]                 p770 = p770.Parent;
+--[[L03052]]             end;
+--[[L03053]] 
+--[[L03054]]             if not (p770 and (p770.ClassName == "Attachment" and p770.Name == "NightLight")) then
+--[[L03055]]                 return 1;
+--[[L03056]]             end;
+--[[L03057]] 
+--[[L03058]]             local Parent = p770.Parent;
+--[[L03059]] 
+--[[L03060]]             if not (Parent and (Parent.Name == "HumanoidRootPart" and Parent.ClassName == "Part")) then
+--[[L03061]]                 return 2;
+--[[L03062]]             end;
+--[[L03063]] 
+--[[L03064]]             if (p770.Position - u769).Magnitude > 0.001 or p770.Orientation.Magnitude > 0.01 then
+--[[L03065]]                 return 3;
+--[[L03066]]             end;
+--[[L03067]] 
+--[[L03068]]             local Children = p770:GetChildren();
+--[[L03069]] 
+--[[L03070]]             if #Children > 1 then
+--[[L03071]]                 return 4;
+--[[L03072]]             end;
+--[[L03073]] 
+--[[L03074]]             local v771 = Children[1];
+--[[L03075]] 
+--[[L03076]]             if not v771 then
+--[[L03077]]                 return nil;
+--[[L03078]]             end;
+--[[L03079]] 
+--[[L03080]]             if v771.ClassName ~= "PointLight" or (v771.Name ~= "Glow" or #v771:GetChildren() > 0) then
+--[[L03081]]                 return 5;
+--[[L03082]]             end;
+--[[L03083]] 
+--[[L03084]]             local Brightness = v771.Brightness;
+--[[L03085]] 
+--[[L03086]]             if v771.Range ~= u768 or (v771.Shadows ~= false or (Brightness < 0 or u766 + 0.0001 < Brightness)) then
+--[[L03087]]                 return 6;
+--[[L03088]]             end;
+--[[L03089]] 
+--[[L03090]]             local Color = v771.Color;
+--[[L03091]] 
+--[[L03092]]             return (math.abs(Color.R - u767.R) > 0.002 or (math.abs(Color.G - u767.G) > 0.002 or math.abs(Color.B - u767.B) > 0.002)) and 7 or nil;
+--[[L03093]]         end;
+--[[L03094]]     end,
+
+-- === AssetContainer.luau L3096 | fn `T` : Weak-table GC reference leak check (Keycards["1"] + GetService list + newproxy() trigger) -> detects Dex/ESP strong refs ===
+--[[L03096]]     T = function(p772) -- Line: 3, Name: T
+--[[L03097]]         local u773 = p772[0];
+--[[L03098]] 
+--[[L03099]]         return function() -- Line: 3
+--[[L03100]]             -- upvalues: u773 (copy)
+--[[L03101]]             local v774 = {};
+--[[L03102]]             local v775;
+--[[L03103]] 
+--[[L03104]]             if workspace:FindFirstChild("Keycards") then
+--[[L03105]]                 v775 = workspace.Keycards:FindFirstChild("1");
+--[[L03106]]             else
+--[[L03107]]                 v775 = nil;
+--[[L03108]]             end;
+--[[L03109]] 
+--[[L03110]]             v774[1] = v775;
+--[[L03111]] 
+--[[L03112]]             for _, v in u773 do
+--[[L03113]]                 table.insert(v774, game:GetService(v));
+--[[L03114]]             end;
+--[[L03115]] 
+--[[L03116]]             setmetatable(v774, {
+--[[L03117]]                 __mode = "kv"
+--[[L03118]]             });
+--[[L03119]]             local v776 = { (newproxy()) };
+--[[L03120]]             local v777 = setmetatable(v776, {
+--[[L03121]]                 __mode = "kv"
+--[[L03122]]             });
+--[[L03123]] 
+--[[L03124]]             repeat
+--[[L03125]]                 task.wait(0.1);
+--[[L03126]]             until v777[1] == nil or #v777 == 0;
+--[[L03127]] 
+--[[L03128]]             task.wait(2);
+--[[L03129]]             local v778 = {};
+--[[L03130]] 
+--[[L03131]]             for _, v in v774 do
+--[[L03132]]                 if v ~= nil then
+--[[L03133]]                     table.insert(v778, v);
+--[[L03134]]                 end;
+--[[L03135]]             end;
+--[[L03136]] 
+--[[L03137]]             return v778;
+--[[L03138]]         end;
+--[[L03139]]     end,
+
+-- === AssetContainer.luau L3253 | fn `r` : Helper primitive ===
+--[[L03253]]     r = function() -- Line: 3, Name: r
+--[[L03254]]         return function(p822, p823, p824) -- Line: 3
+--[[L03255]]             local v825;
+--[[L03256]] 
+--[[L03257]]             if p823 == 1 then
+--[[L03258]]                 v825 = p824;
+--[[L03259]]             else
+--[[L03260]]                 v825 = false;
+--[[L03261]]             end;
+--[[L03262]] 
+--[[L03263]]             if p822 then
+--[[L03264]]                 if p823 == 0 then
+--[[L03265]]                     if p824 then
+--[[L03266]]                         p824 = p824:find("line ", 1, true);
+--[[L03267]]                     end;
+--[[L03268]]                 else
+--[[L03269]]                     p824 = false;
+--[[L03270]]                 end;
+--[[L03271]]             else
+--[[L03272]]                 p824 = p822;
+--[[L03273]]             end;
+--[[L03274]] 
+--[[L03275]]             return not p822 and p823 > 0, v825, p824;
+--[[L03276]]         end;
+--[[L03277]]     end,
+
+-- === AssetContainer.luau L3279 | fn `y` : Helper primitive ===
+--[[L03279]]     y = function(p826) -- Line: 3, Name: y
+--[[L03280]]         local u827 = p826[0];
+--[[L03281]] 
+--[[L03282]]         return function(p828, p829, p830, p831) -- Line: 3
+--[[L03283]]             -- upvalues: u827 (copy)
+--[[L03284]]             for i, v in p828 do
+--[[L03285]]                 local v832 = p829[i];
+--[[L03286]]                 local v833;
+--[[L03287]] 
+--[[L03288]]                 if type(v) == "table" then
+--[[L03289]]                     v833 = type(v832) == "table";
+--[[L03290]]                 else
+--[[L03291]]                     v833 = false;
+--[[L03292]]                 end;
+--[[L03293]] 
+--[[L03294]]                 if v ~= v832 and (p831 or not v833) then
+--[[L03295]]                     return i;
+--[[L03296]]                 end;
+--[[L03297]] 
+--[[L03298]]                 if p830 and v833 then
+--[[L03299]]                     local v834 = u827[2][u827[1]](v, v832, p830, p831);
+--[[L03300]] 
+--[[L03301]]                     if v834 ~= nil then
+--[[L03302]]                         return v834;
+--[[L03303]]                     end;
+--[[L03304]]                 end;
+--[[L03305]]             end;
+--[[L03306]] 
+--[[L03307]]             for i, _ in p829 do
+--[[L03308]]                 if p828[i] == nil then
+--[[L03309]]                     return i;
+--[[L03310]]                 end;
+--[[L03311]]             end;
+--[[L03312]]         end;
+--[[L03313]]     end,
+
+-- === AssetContainer.luau L3355 | fn `x` : Anti-decompiler canary ("ChickenBagelz is Watching you", 255-deep nested tables) ===
+--[[L03355]]     x = function() -- Line: 3, Name: x
+--[[L03356]]         return function(p860) -- Line: 3
+--[[L03357]]             local v861 = `ChickenBagelz is {(function() -- Line: 3
+--[[L03358]]                 return "Watching";
+--[[L03359]]             end)()} you \{lol}`;
+--[[L03360]]             local u862 = "e";
+--[[L03361]]             local v863 = u862:rep(11);
+--[[L03362]] 
+--[[L03363]]             local function v870(p864, p865, p866, p867, ...) -- Line: 3
+--[[L03364]]                 local v868 = 0;
+--[[L03365]] 
+--[[L03366]]                 for _, _ in p865 do
+--[[L03367]]                     v868 = v868 + 1;
+--[[L03368]]                     local v869;
+--[[L03369]] 
+--[[L03370]]                     if v868 > 0 then
+--[[L03371]]                         v869 = p866;
+--[[L03372]]                     else
+--[[L03373]]                         v869 = p867;
+--[[L03374]]                     end;
+--[[L03375]] 
+--[[L03376]]                     if not v869 then
+--[[L03377]]                         v868 = 0;
+--[[L03378]]                     end;
+--[[L03379]]                 end;
+--[[L03380]] 
+--[[L03381]]                 return v868 .. `{p864.Name}`, 1234 // v868;
+--[[L03382]]             end;
+--[[L03383]] 
+--[[L03384]]             local v872, v873 = (function(p871) -- Line: 3
+--[[L03385]]                 -- upvalues: u862 (ref)
+--[[L03386]]                 return u862 == "e" and "ChickenBagelz" or nil, p871;
+--[[L03387]]             end)(v870);
+--[[L03388]] 
+--[[L03389]]             local function v875(p874) -- Line: 3
+--[[L03390]]                 return p874, #{ { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { nil } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } + #{ { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { nil } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } + #{ { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { nil } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } + #{ { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { nil } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } + #table.clone({ { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { { nil } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } }) + #`{p874}`;
+--[[L03391]]             end;
+--[[L03392]] 
+--[[L03393]]             local v876, v877 = v875(v873);
+--[[L03394]]             local v878, v879 = v876(game.Lighting, {
+--[[L03395]]                 a = { "ChickenBagelz" },
+--[[L03396]] 
+--[[L03397]]                 b = function() -- Line: 3, Name: b
+--[[L03398]]                     return {};
+--[[L03399]]                 end
+--[[L03400]]             }, true, nil, 0, true);
+--[[L03401]]             local _, v880 = v875(0);
+--[[L03402]]             local v881, v882 = v875(function() -- Line: 3
+--[[L03403]]             end);
+--[[L03404]]             local v883, v884, v885;
+--[[L03405]]             v883, v884, v885 = { 0 }, nil, nil;
+--[[L03406]]             local v886, v887, v888;
+--[[L03407]] 
+--[[L03408]]             if type(v883) == "function" then
+--[[L03409]]                 v886, v887 = v883(v884, v888);
+--[[L03410]]             else
+--[[L03411]]                 v886, v887 = next(v883, v888);
+--[[L03412]]             end;
+--[[L03413]] 
+--[[L03414]]             v888 = v886;
+--[[L03415]] 
+--[[L03416]]             return {
+--[[L03417]]                 v861,
+--[[L03418]]                 "\t\tlocal test;\n\t\t;\";,.?lp+-)4927(@#$&^\"[]\'``workspace:Destroy()\n\t\t%u%c%d\\u{001}\\000\n\t\t\\n\\r\n\t",
+--[[L03419]]                 u862,
+--[[L03420]]                 v863,
+--[[L03421]]                 v870,
+--[[L03422]]                 v872,
+--[[L03423]]                 v873,
+--[[L03424]]                 v878,
+--[[L03425]]                 v877,
+--[[L03426]]                 v882,
+--[[L03427]]                 v880,
+--[[L03428]]                 v881,
+--[[L03429]]                 v879,
+--[[L03430]]                 p860
+--[[L03431]]             };
+--[[L03432]]         end;
+--[[L03433]]     end,
+
+-- === AssetContainer.luau L3435 | fn `a` : Recursive ~19990-frame stack-overflow execution barrier (anti-hook/anti-wrapper) ===
+--[[L03435]]     a = function(p889) -- Line: 3, Name: a
+--[[L03436]]         local u890 = p889[1];
+--[[L03437]]         local u891 = p889[0];
+--[[L03438]] 
+--[[L03439]]         return function(u892, u893, ...) -- Line: 3
+--[[L03440]]             -- upvalues: u890 (copy), u891 (copy)
+--[[L03441]]             local u894 = { ... };
+--[[L03442]]             local u895 = 0;
+--[[L03443]] 
+--[[L03444]]             local function u897(p896) -- Line: 3
+--[[L03445]]                 -- upvalues: u893 (copy), u892 (copy), u894 (copy), u895 (ref), u897 (ref)
+--[[L03446]]                 if 19990 + u893 <= p896 then
+--[[L03447]]                     u892(unpack(u894));
+--[[L03448]]                     u895 = u895 + 1;
+--[[L03449]]                 elseif p896 % 500 == 0 then
+--[[L03450]]                     task.wait();
+--[[L03451]]                 end;
+--[[L03452]] 
+--[[L03453]]                 u897(p896 + 1);
+--[[L03454]]             end;
+--[[L03455]] 
+--[[L03456]]             local success, result = pcall(u897, 1);
+--[[L03457]] 
+--[[L03458]]             if u895 ~= 1 or (success ~= false or (type(result) ~= "string" or not string.match(result, u890))) then
+--[[L03459]]                 return result ~= "not enough memory" and (result or "N/A") or nil;
+--[[L03460]]             end;
+--[[L03461]] 
+--[[L03462]]             local v898 = u891[2];
+--[[L03463]]             local v899 = u891[1];
+--[[L03464]]             v898[v899] = v898[v899] + 1;
+--[[L03465]]         end;
+--[[L03466]]     end,
+
+-- === AssetContainer.luau L52430 | fn `Q` : Helper primitive ===
+--[[L52430]]     Q = function(p6728) -- Line: 3, Name: Q
+--[[L52431]]         local u6729 = p6728[1];
+--[[L52432]]         local u6730 = p6728[0];
+--[[L52433]] 
+--[[L52434]]         return function(p6731) -- Line: 3
+--[[L52435]]             -- upvalues: u6729 (copy), u6730 (copy)
+--[[L52436]]             local math_abs_ret = math.abs(p6731);
+--[[L52437]]             local v6732 = math.round(p6731) - p6731;
+--[[L52438]] 
+--[[L52439]]             return math.abs(v6732) <= 0.00001, math_abs_ret <= u6729, math_abs_ret <= u6730;
+--[[L52440]]         end;
+--[[L52441]]     end,
+
